@@ -59,7 +59,7 @@ html, body { margin: 0; padding: 0; background: #1b1612; }
 .clear em { font-style: normal; color: #f0d58c; font-weight: 800; font-family: Cinzel, serif; font-size: 16px; line-height: 1; margin: 0 1px; }
 
 /* art */
-.art { height: 220px; flex-shrink: 0; border-radius: 3px; overflow: hidden; background: #2b2420; border: 1px solid #8a6a2e;
+.art { position: relative; height: 220px; flex-shrink: 0; border-radius: 3px; overflow: hidden; background: #2b2420; border: 1px solid #8a6a2e;
   box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
 .art img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); }   /* zoom slightly so no white edge from the old exports shows */
 .art .ph { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: Cinzel, serif; font-weight: 700;
@@ -105,3 +105,15 @@ svg.cache { display: inline-block; vertical-align: -6px; margin: -2px 1px; }   /
 .text p.bonus { padding-left: 14px; position: relative; }
 .text p.bonus::before { content: ""; position: absolute; left: 1px; top: .45em; width: 6px; height: 6px; transform: rotate(45deg); background: #8a6a2e; }
 .text p.bonus.major::before { background: #c9a24a; box-shadow: 0 0 0 1.5px #5a1a14; }
+
+/* Lasting: a counter well in the header's top right, where enemies show power and health. The number is the starting count;
+   the gem on its rim is the gem it scales with. Put the lasting counters in the well. */
+.lasting { position: relative; flex-shrink: 0; width: 50px; height: 50px; margin: -2px 0 0 12px; }
+.lasting .well { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #2e251d, #100c08);
+  box-shadow: inset 0 0 0 2.5px #e6c46a, inset 0 0 0 4px #1b1612, inset 0 0 0 5px #8a6a2e, 0 2px 4px rgba(0,0,0,.6); }
+.lasting .well svg { position: absolute; left: 6px; top: 6px; opacity: .2; }
+.lasting .well span { position: relative; font-family: Cinzel, serif; font-weight: 800; font-size: 27px; line-height: 1; margin-top: 1px;
+  color: #fbecc4; text-shadow: 0 1px 0 #000, 0 0 6px rgba(0,0,0,.8); }
+.lasting .lgem { position: absolute; left: -9px; top: 27px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.7)); }
+.lasting .lgem svg { display: block; }
