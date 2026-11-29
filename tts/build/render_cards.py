@@ -66,7 +66,7 @@ def rank_svg(rank, size=18):
 
 CHAIN = ('<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f0d58c" stroke-width="3" stroke-linecap="round" '
          'stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>')
-SWORD = ('<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e6c46a" stroke-width="2" stroke-linecap="round" '
+SWORD = ('<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e6c46a" stroke-width="2" stroke-linecap="round" '
          'stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>')
 SHIELD = ('<svg width="44" height="50" viewBox="0 0 30 33"><path d="M15 1.5 27.5 5.5v10c0 8-6 13.5-12.5 16C8.5 29 2.5 23.5 2.5 15.5v-10z" '
           'fill="{fill}" stroke="#e6c46a" stroke-width="1.6"/><path d="M15 4 25 7.2v8.3c0 6.6-4.9 11.2-10 13.3-5.1-2.1-10-6.7-10-13.3V7.2z" '
@@ -100,7 +100,7 @@ def rules_html(text, keywords, name=""):
     gemify = lambda x: re.sub(r"(\+?\d+)?\{([rgb])\}", lambda m: gem_icons.svg(m.group(2), 28, label=m.group(1) or ""), x)
     body = t.replace(s(name), "") if name else t
     missing = [gemify(html.escape(k)) for k in kws if k.lower() not in body.lower()
-               and k.lower() != "horde"]                                      # e.g. "Lasting 2{g}"; "Horde" only marks a horde (blue shield)
+               and k.lower() != "horde" and not k.lower().startswith("lasting")]   # Lasting gets its own counter well (top right); e.g. "Lasting 2{g}"; "Horde" only marks a horde (blue shield)
     lead = f"<p><b>{' \u00b7 '.join(missing)}</b></p>" if missing else ""            # all keywords on one line: "Focus · Aggro"
     # break before each boss-die result so "A - ... B - ... C - ..." reads as a list
     out = re.sub(r"(?<=\.)\s(?=<b>[ABC]</b> - )", "</p><p>", out)
@@ -172,6 +172,8 @@ AGGRO = ('<svg class="aggro" width="21" height="45" viewBox="0 0 24 52" aria-lab
          '<path d="M4 2.5H20L17 34H7Z" fill="#ff1414" stroke="#120c07" stroke-width="3" stroke-linejoin="round"/>'
          '<path d="M7.2 5.5H12L11 30.5H9.2Z" fill="#ff8a7a" opacity=".55"/>'
          '<rect x="5.5" y="38.5" width="13" height="11" fill="#ff1414" stroke="#120c07" stroke-width="3" stroke-linejoin="round"/></svg>')
+HOURGLASS = ('<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true">'   # solid hourglass silhouette, faint behind the number
+             '<path d="M5.5 2h13v2c0 4-4.5 6-4.5 8s4.5 4 4.5 8v2h-13v-2c0-4 4.5-6 4.5-8S5.5 8 5.5 4z" fill="#e6c46a"/></svg>')
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV"}
 
 HERO_HEALTH = 10
@@ -218,6 +220,10 @@ def card_html(c, set_name):
         top, bot = PLAYER_HEAD.get(s(c["set"]), PLAYER_HEAD["CHR"])
         if kind != "Weapon": style = f'<style>.head{{background:linear-gradient(180deg,{top},{bot})}}</style>'
     art_html = (f'<img src="file://{art}">' if art else f'<div class="ph">{PICTURE}<span>ART</span></div>')
+    lasting = re.search(r"(?i)\bLasting\s+(\d+)\{([rgb])\}", s(c["keywords"]))
+    if lasting and not right:                 # counter well for Lasting cards, top right: put the counters here; the gem says what it scales with
+        right = (f'<div class="lasting" title="Lasting"><div class="well">{HOURGLASS}<span>{lasting.group(1)}</span></div>'
+                 f'<div class="lgem">{gem_icons.svg(lasting.group(2), 22)}</div></div>')
     art_cls = "art"
     if kind == "Weapon" and not art:
         art_cls, art_html = 'art loot" style="--tint:#59606a', "<span>I</span>"
