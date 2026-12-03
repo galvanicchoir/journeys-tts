@@ -87,6 +87,7 @@ svg.gem { display: inline-block; vertical-align: -8px; margin: -2px 1px; }   /* 
 .die { display: inline-block; vertical-align: -4px; margin-right: 2px; }
 .die svg { display: block; }
 
+svg.scale { display: inline-block; vertical-align: -7px; margin: -2px 1px; }   /* {T} tier crown, {P} party (card_frame/scale_icons.py) */
 svg.cache { display: inline-block; vertical-align: -6px; margin: -2px 1px; }   /* & % $ cache sigils (card_frame/cache_icons.py) */
 
 /* footer */

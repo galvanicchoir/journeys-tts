@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "car
 import die_icons
 import gem_icons
 import cache_icons
+import scale_icons
 DIE_FAMILY = "solid"                        # boss die symbols (A circle, B triangle, C square): solid, outline or ink
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -96,8 +97,9 @@ def rules_html(text, keywords, name=""):
         out = re.sub(r"(?<![\w>])(" + re.escape(k) + r")(?![\w<])", r"<b>\1</b>", out, flags=re.I)
     out = re.sub(r"(?<![\w>])(reinforces?|cascade)(?![\w<])", r"<b>\1</b>", out, flags=re.I)
     if nm: out = out.replace("\x00", nm)
-    out = re.sub(r"(\+?\d+)?\{([rgb])\}", lambda m: gem_icons.svg(m.group(2), 28, label=m.group(1) or ""), out)
-    gemify = lambda x: re.sub(r"(\+?\d+)?\{([rgb])\}", lambda m: gem_icons.svg(m.group(2), 28, label=m.group(1) or ""), x)
+    gemify = lambda x: re.sub(r"\{([TP])\}", lambda m: scale_icons.svg(m.group(1), 28),        # {T} tier crown, {P} player-count party
+                              re.sub(r"(\+?\d+)?\{([rgb])\}", lambda m: gem_icons.svg(m.group(2), 28, label=m.group(1) or ""), x))
+    out = gemify(out)
     body = t.replace(s(name), "") if name else t
     missing = [gemify(html.escape(k)) for k in kws if k.lower() not in body.lower()
                and k.lower() != "horde" and not k.lower().startswith("lasting")]   # Lasting gets its own counter well (top right); e.g. "Lasting 2{g}"; "Horde" only marks a horde (blue shield)

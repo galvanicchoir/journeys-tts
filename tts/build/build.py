@@ -14,7 +14,7 @@ FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"; FONT_R = "/usr
 def font(sz, bold=True): return ImageFont.truetype(FONT_B if bold else FONT_R, sz)
 
 def pretty(t):  # {r} -> R etc. for in-game descriptions
-    return (t or "").replace("{r}", "[R]").replace("{b}", "[B]").replace("{g}", "[G]")
+    return (t or "").replace("{r}", "[R]").replace("{b}", "[B]").replace("{g}", "[G]").replace("{T}", "[Tier]").replace("{P}", "[Players]")
 
 def rows(ws):
     it = ws.iter_rows(values_only=True); hdr = next(it)
